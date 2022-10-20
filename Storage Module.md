@@ -1,0 +1,391 @@
+<a id="top"></a>
+<a id="top"></a>
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
+
+# Storage Module
+
+  The Storage Module provides the developer with functions to save and load data associated with a given user.
+
+## Storage Functions
+
+  The following functions are provided for working with user data storage:
+
+* [xboxone_get_savedata_user](#xboxone_get_savedata_user)
+* [xboxone_set_savedata_user](#xboxone_set_savedata_user)
+* [gdk_save_group_begin](#gdk_save_group_begin)
+* [gdk_save_buffer](#gdk_save_buffer)
+* [gdk_save_group_end](#gdk_save_group_end)
+* [gdk_load_buffer](#gdk_load_buffer)
+
+
+<br><br>
+
+---
+
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
+
+# gdk_load_buffer
+
+  This function is used to load data from a file that you previously saved using the [gdk_save_buffer](#gdk_save_buffer) function. The data from the file is loaded into a buffer that you need to have created previously.
+  The `offset` defines the starting position within the buffer for loading (in bytes), and the `size` is the size of the buffer area to be loaded from that offset onwards (also in bytes). You can supply a value of -1 for the size argument and the entire buffer will be loaded.
+  Note that the function will load from a &quot;default&quot; folder, which does not need to be included as part of the file path you provide. This folder will be created if it doesn&#39;t exist when you save a file using [gdk_save_buffer](#gdk_save_buffer).
+
+> **:warning: IMPORTANT**
+>
+> Before using this function it&#39;s required to set the workspace for storage operations using the function [xboxone_set_savedata_user](#xboxone_set_savedata_user).
+
+  This is an asynchronous function that will trigger the **Async Save/Load** event when the task is finished.
+
+<br>
+
+**Syntax:**
+
+```gml
+gdk_load_buffer(buffer_idx, filename, offset, size);
+```
+
+|Argument|Type|Description|
+|----|----|----|
+|buffer_idx|integer|The index of the buffer to load data into.|
+|filename|string|The name of the file to load.|
+|offset|integer|The offset within the buffer to load from (in bytes).|
+|size|integer|The size of the buffer area to load (in bytes).|
+
+<br>
+
+**Returns:**
+
+```gml
+Real (-1 if there was an error, otherwise the task request ID)
+```
+
+<br>
+
+**Triggers:**
+
+```gml
+Asynchronous Save/Load Event
+```
+
+|Key|Type|Description|
+|----|----|----|
+|id|integer|The unique identifier of the asynchronous request.|
+|error|real|0 is successful, some other value if there has been as error (error code).|
+|status|real|1 if successful, 0 if failed.|
+|file_size|real|The total size of the file being loaded.|
+|load_size|real|The amount of bytes loaded into the buffer.|
+
+<br>
+
+**Example:**
+
+```gml
+requestId = gdk_load_buffer(buff, "Player_Save.sav", 0, 16384);
+```
+  In the code above we load a file into a buffer (`buff`). The function call will then return a request ID (`requestId`) that can be used inside an [Async Save/Load](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm) event.
+
+```gml
+if (async_load[? "id"] == requestId)
+  {
+      if (async_load[? "status"] == false)
+      {
+          show_debug_message("Load failed!");
+      }
+      else
+      {
+          show_debug_message("Load succeeded!");
+      }
+  }
+```
+  The code above matches the response against the correct request **id** , providing a success message if **status** is true.
+
+
+<br><br>
+
+---
+
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
+
+# gdk_save_buffer
+
+  With this function you can save a buffer (or a part of it) to a file, ready to be read back into memory using the [gdk_load_buffer](#gdk_load_buffer) function. The `offset` defines the start position within the buffer to start saving from (in bytes), and the `size` is the size of the buffer area to be saved from that offset onwards (also in bytes).
+  All files saved using this function will be placed in a &quot;default&quot; folder. This folder does not need to be included in the file path as it is added automatically by GameMaker. For example the filename path `&quot;Data\Player_Save.sav&quot;` would actually be saved to `&quot;default\Data\Player_Save.sav&quot;`. However, if you then load the file using the function [gdk_load_buffer](#gdk_load_buffer), you do not need to supply the &quot;default&quot; part of the path either.
+
+> **:warning: IMPORTANT**
+>
+> Before using this function it&#39;s required to set the workspace for storage operations using the function [xboxone_set_savedata_user](#xboxone_set_savedata_user).
+
+  This is an asynchronous function that will trigger the **Async Save/Load** event when the task is finished.
+
+<br>
+
+**Syntax:**
+
+```gml
+gdk_save_buffer(buffer_idx, filename, offset, size);
+```
+
+|Argument|Type|Description|
+|----|----|----|
+|buffer_idx|integer|The index of the buffer to save.|
+|filename|string|The place where to save the buffer to (path + filename + extension).|
+|offset|integer|The start position within the buffer for saving (in bytes).|
+|size|integer|The size of the buffer area to be saved (in bytes).|
+
+<br>
+
+**Returns:**
+
+```gml
+Real (-1 if there was an error, otherwise the task request ID)
+```
+
+<br>
+
+**Triggers:**
+
+```gml
+Asynchronous Save/Load Event
+```
+
+|Key|Type|Description|
+|----|----|----|
+|id|integer|The unique identifier of the asynchronous request.|
+|error|real|0 is successful, some other value if there has been as error (error code).|
+|status|real|1 if successful, 0 if failed.|
+
+<br>
+
+**Example:**
+
+```gml
+requestId = gdk_save_buffer(buff, "Player_Save.sav", 0, 16384);
+```
+  In the code above we save a buffer (`buff`) into a file. The function call will then return a request ID (`requestId`) that can be used inside an [Async Save/Load](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm) event.
+
+```gml
+if (async_load[? "id"] == requestId)
+  {
+      if (async_load[? "status"] == false)
+      {
+          show_debug_message("Save failed!");
+      }
+      else
+      {
+          show_debug_message("Save succeeded!");
+      }
+  }
+```
+  The code above matches the response against the correct request **id** , providing a success message if **status** is true.
+
+
+<br><br>
+
+---
+
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
+
+# gdk_save_group_begin
+
+  This function is called when you want to begin the saving of multiple buffers to multiple files. The `container_name` is a string and will be used as the directory name for where the files will be saved, and should be used as part of the file path when loading the files back into the IDE later (using the [gdk_load_buffer](#gdk_load_buffer) function). This function is only for use with the [gdk_save_buffer](#gdk_save_buffer) function and you must also end the group save by calling [gdk_save_group_end](#gdk_save_group_end) function otherwise the files will not be saved out.
+
+  This is an asynchronous function that will trigger the **Async Save/Load** event when the task is finished.
+
+<br>
+
+**Syntax:**
+
+```gml
+gdk_save_group_begin(container_name);
+```
+
+|Argument|Type|Description|
+|----|----|----|
+|container_name|string|The name of the container.|
+
+<br>
+
+**Returns:**
+
+```gml
+N/A
+```
+
+<br>
+
+**Example:**
+
+```gml
+gdk_save_group_begin("SaveGame");
+  save1 = gdk_save_buffer(buff1, "Player_Save1.sav", 0, 16384);
+  save2 = gdk_save_buffer(buff2, "Player_Save2.sav", 0, 16384);
+    save3 = gdk_save_buffer(buff3, "Player_Save3.sav", 0, 16384);
+      save4 = gdk_save_buffer(buff4, "Player_Save4.sav", 0, 16384);
+        gdk_save_group_end();
+```
+  In the code above we save multiple buffers into different files using a buffer group for them. All the files will be saved inside the same `&quot;SaveGame&quot;` folder.
+
+
+<br><br>
+
+---
+
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
+
+# gdk_save_group_end
+
+  This function finishes the definition of a buffer save group. You must have previously called the function [gdk_save_group_begin](#gdk_save_group_begin) to initiate the group, then call the function [gdk_save_buffer](#gdk_save_buffer) for each file that you wish to save out. Finally you call this function, which will start the saving of the files. 
+  This is an asynchronous function that will trigger the **Async Save/Load** event when the task is finished.
+
+<br>
+
+**Syntax:**
+
+```gml
+gdk_save_group_end();
+```
+
+<br>
+
+**Returns:**
+
+```gml
+Real (-1 if there was an error, otherwise the task request ID)
+```
+
+<br>
+
+**Triggers:**
+
+```gml
+Asynchronous Save/Load Event
+```
+
+|Key|Type|Description|
+|----|----|----|
+|id|integer|The unique identifier of the asynchronous request.|
+|error|real|0 is successful, some other value if there has been as error (error code).|
+|status|real|1 if successful, 0 if failed.|
+
+<br>
+
+**Example:**
+
+```gml
+gdk_save_group_begin("SaveGame");
+    gdk_save_buffer(buff1, "Player_Save1.sav", 0, 16384);
+    gdk_save_buffer(buff2, "Player_Save2.sav", 0, 16384);
+      gdk_save_buffer(buff3, "Player_Save3.sav", 0, 16384);
+        gdk_save_buffer(buff4, "Player_Save4.sav", 0, 16384);
+          requestId = gdk_save_group_end();
+```
+  In the code above we save multiple buffers into different files using a buffer group for them. All the files will be saved inside the same `&quot;SaveGame&quot;` folder. Afterwards we end the group with a `gdk_save_group_end()` call, which will then return a requestID (`requestId`) that can be used inside an [Async Save/Load](https://manual-en.yoyogames.com/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm) event.
+
+```gml
+if (async_load[? "id"] == requestId)
+  {
+      if (async_load[? "status"] == false)
+      {
+          show_debug_message("Group save failed!");
+      }
+      else
+      {
+          show_debug_message("Group save succeeded!");
+      }
+  }
+```
+  The code above matches the response against the correct request **id** , providing a success message if **status** is true.
+
+
+<br><br>
+
+---
+
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
+
+# xboxone_get_savedata_user
+
+  This function returns the user ID pointer (or the constant `pointer_null`) currently associated with file saving. See [xboxone_set_savedata_user](#xboxone_set_savedata_user) for further details.
+
+<br>
+
+**Syntax:**
+
+```gml
+xboxone_get_savedata_user();
+```
+
+<br>
+
+**Returns:**
+
+```gml
+Pointer (The user ID currently being used for save data)
+```
+
+<br>
+
+**Example:**
+
+```gml
+if (xboxone_get_savedata_user() != user_id[0])
+{
+    xboxone_set_savedata_user(user_id[0]);
+}
+```
+  In the code above we check to see if the current savedata user is set to the user in the index 0 of the `user_id` array, and if not, we set it to that user id.
+
+
+<br><br>
+
+---
+
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
+
+# xboxone_set_savedata_user
+
+  This function sets all future file operations operating in the save game area (i.e. all file reads and writes made using the [gdk_load_buffer](#gdk_load_buffer) and [gdk_save_buffer](#gdk_save_buffer) functions) to be associated with the specified user. This can be called as often as necessary to redirect save data to the appropriate user, or you can use the constant `pointer_null` to lock save/load features.
+
+<br>
+
+**Syntax:**
+
+```gml
+xboxone_set_savedata_user(user_id);
+```
+
+|Argument|Type|Description|
+|----|----|----|
+|user_id|pointer|The user ID pointer.|
+
+<br>
+
+**Returns:**
+
+```gml
+N/A
+```
+
+<br>
+
+**Example:**
+
+```gml
+if (xboxone_get_savedata_user() != user_id[0])
+{
+    xboxone_set_savedata_user(user_id[0]);
+}
+```
+  In the code above we check to see if the current savedata user is set to the user in the index 0 of the `user_id` array, and if not, we set it to that user id.
+
+
+<br><br>
+
+---
