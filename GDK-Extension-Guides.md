@@ -23,7 +23,7 @@
 
 * **For GameMaker 2022.2 (or previous)** : The extension comes with two **.bat** files: `post_package_step.bat` and `post_run_step.bat` (placed inside the extension&#39;s folder). These files need to be moved into your project&#39;s root folder, which is the same directory as your project&#39;s **.yyp** file:
 
-![](https://github.com/YoYoGames/GDKExtension/blob/main/docs/assets/Setup3.jpg)
+![](https://github.com/YoYoGames/GDKExtension/blob/main/docs/assets/Setup2.jpg)
 
   After finishing this we&#39;ll set up the config file required for the Microsoft Store.
 
