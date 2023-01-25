@@ -112,7 +112,6 @@ if (async_load[? "id"] == requestId)
 # gdk_save_buffer
 
   With this function you can save a buffer (or a part of it) to a file, ready to be read back into memory using the [gdk_load_buffer](#gdk_load_buffer) function. The `offset` defines the start position within the buffer to start saving from (in bytes), and the `size` is the size of the buffer area to be saved from that offset onwards (also in bytes).
-  All files saved using this function will be placed in a &quot;default&quot; folder. This folder does not need to be included in the file path as it is added automatically by GameMaker. For example the filename path `"Data\Player_Save.sav"` would actually be saved to `"default\Data\Player_Save.sav"`. However, if you then load the file using the function [gdk_load_buffer](#gdk_load_buffer), you do not need to supply the "default" part of the path either.
 
 > **:warning: IMPORTANT**
 >
