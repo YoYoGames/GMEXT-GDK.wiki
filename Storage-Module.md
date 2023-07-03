@@ -11,12 +11,13 @@
 
   The following functions are provided for working with user data storage:
 
+* [gdk_load_buffer](#gdk_load_buffer)
+* [gdk_save_buffer](#gdk_save_buffer)
+* [gdk_save_group_begin](#gdk_save_group_begin)
+* [gdk_save_group_end](#gdk_save_group_end)
 * [xboxone_get_savedata_user](#xboxone_get_savedata_user)
 * [xboxone_set_savedata_user](#xboxone_set_savedata_user)
-* [gdk_save_group_begin](#gdk_save_group_begin)
-* [gdk_save_buffer](#gdk_save_buffer)
-* [gdk_save_group_end](#gdk_save_group_end)
-* [gdk_load_buffer](#gdk_load_buffer)
+* [xboxone_set_savedata_uwp_compatibility](#xboxone_set_savedata_uwp_compatibility)
 
 
 <br><br>
@@ -388,3 +389,34 @@ if (xboxone_get_savedata_user() != user_id[0])
 <br><br>
 
 ---
+
+<!-- Page HTML do not touch -->
+<a /><p align="right">[Back To Top](#top)</p>
+
+# xboxone_set_savedata_uwp_compatibility
+*Added in GameMaker 2023.6*
+
+  This function enables compatibility with old UWP save files, as GDK uses a different path format from UWP. Enabling this will make the runner use the same paths as the old UWP runner, making your GDK builds compatible with save files made with the UWP runner.
+
+  This should be called before the game performs any savedata related file operations.
+
+  This is **only** intended to be used for projects that are updating an already-released UWP title to use GDK instead. It is not meant for use with new projects.
+
+<br>
+
+**Syntax:**
+
+```gml
+xboxone_set_savedata_uwp_compatibility();
+```
+
+<br>
+
+**Returns:**
+
+```gml
+N/A
+```
+
+
+<br><br>
