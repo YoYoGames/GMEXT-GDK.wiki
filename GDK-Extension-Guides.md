@@ -35,8 +35,7 @@
 * `XblPCSandbox <sandbox>` (changes the sandbox, where *`<sandbox>`* refers to you sandbox name)
 * `XblPCSandbox RETAIL` (sets the sandbox back to RETAIL)
 
-> **:information_source: NOTE**
->
+> [!NOTE]
 > Sandbox names are case sensitive.
 
 ## Config File
@@ -47,8 +46,7 @@
 
 ![](https://github.com/YoYoGames/GDKExtension/blob/main/docs/assets/Setup3.jpg)
 
-> **:information_source: NOTE**
->
+> [!NOTE]
 > The `ExecutableList/Executable/Name` property should be set to the value in `GameOptions → Windows → Executable Name`.
 
 2. Add the `MicrosoftGame.Config` file to the Included Files of your project.
@@ -79,8 +77,7 @@
 
   After setting up this manifest file, you will be able to use event-based stats and leaderboards in your project.
 
-> **:warning: IMPORTANT**
->
+> [!IMPORTANT]
 > If you make any changes to your events on the Partner Center dashboard, you&#39;ll need to republish those changes and download a new **manifest** file.
 
 
