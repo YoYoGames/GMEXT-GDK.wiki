@@ -15,15 +15,17 @@
 ![](https://github.com/YoYoGames/GDKExtension/blob/main/docs/assets/Setup1.jpg) 
 3. Also make sure you enable the **&quot;Copy exe to output folder&quot;** setting: <br>
 ![](https://github.com/YoYoGames/GDKExtension/blob/main/docs/assets/gdkCopyToDestination.png)
-4. :eight_pointed_black_star: COMPATIBILITY These steps are required only for older versions of the GameMaker:
 
-* **For GameMaker 2022.3 (or previous)** : Also make sure you disable the subst from within the **Preferences → General Settings → Compiling** menu, otherwise this extension will not work:
-
-![](https://github.com/YoYoGames/GDKExtension/blob/main/docs/assets/gdkDisableSubst.png)
-
-* **For GameMaker 2022.2 (or previous)** : The extension comes with two **.bat** files: `post_package_step.bat` and `post_run_step.bat` (placed inside the extension&#39;s folder). These files need to be moved into your project&#39;s root folder, which is the same directory as your project&#39;s **.yyp** file:
-
-![](https://github.com/YoYoGames/GDKExtension/blob/main/docs/assets/Setup2.jpg)
+> [!IMPORTANT]
+> These steps are required only for older versions of the GameMaker:
+>
+> * **For GameMaker 2022.3 (or previous)** : Also make sure you disable the subst from within the **Preferences → General Settings → Compiling** menu, otherwise this extension will not work:
+>
+> ![](https://github.com/YoYoGames/GDKExtension/blob/main/docs/assets/gdkDisableSubst.png)
+>
+> * **For GameMaker 2022.2 (or previous)** : The extension comes with two **.bat** files: `post_package_step.bat` and `post_run_step.bat` (placed inside the extension&#39;s folder). These files need to be moved into your project&#39;s root folder, which is the same directory as your project&#39;s **.yyp** file:
+> 
+> ![](https://github.com/YoYoGames/GDKExtension/blob/main/docs/assets/Setup2.jpg)
 
   After finishing this we&#39;ll set up the config file required for the Microsoft Store.
 
