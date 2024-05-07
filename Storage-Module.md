@@ -19,6 +19,9 @@
 * [xboxone_set_savedata_user](#xboxone_set_savedata_user)
 * [xboxone_set_savedata_uwp_compatibility](#xboxone_set_savedata_uwp_compatibility)
 
+## Note on cross-platform saves
+
+The Xbox runner will always insert saves inside a "root" folder at the top level, so if you need to find those saves with the GDK runner, you need to prepend save locations with "root/", e.g. if you saved "saves/save1.sav" on Xbox, you will find that file at "root/saves/save1.sav" on GDK Windows.
 
 <br><br>
 
