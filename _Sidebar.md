@@ -2,6 +2,7 @@
 * ### [Guides](#)
   * ### [Building Guide](Building-Guide)
   * ### [GDK Extension Guide](GDK-Extension-Guides)
+  * ### [Shell Localization Guide](GDK-Extension-Guides#shell-localization-guide)
 * ### [GDK Extension API](GDK-Extension-API)
   * ### [Base Module](Base-Module)
   * ### [Storage Module](Storage-Module)
