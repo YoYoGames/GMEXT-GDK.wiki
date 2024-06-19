@@ -86,3 +86,51 @@
 <br><br>
 
 ---
+
+## Localization Guide
+
+  This feature allows you to define the title's Shell presence. For example, Images and Names. Used during registration to surface the title in the Shell. In order to use this the user needs to make some modifications to both their `MicrosoftGame.Config` file and their project:
+
+  - In their `MicrosoftGame.Config` file, they need to:
+  - Change the value of `DefaultDisplayName` in `ShellVisuals` to `"ms-resource:ApplicationDisplayName"`
+  - Change the value of `Description` in `ShellVisuals` to `"ms-resource:ApplicationDescription"`
+  - Add a section which declares which languages they want to support using standard language\region codes (this should be in the `Game` section), i.e.:
+
+```
+<Resources>
+    <Resource Language="en-us" />
+    <Resource Language="en-gb" />
+    <Resource Language="de-de" />
+</Resources>
+```
+
+  - In their project developers need to add some folders to included files:
+  
+    1. In the root of included files (ie.: `datafiles`) they should add a `GDKExtensionStrings` folder
+    2. Inside the `GDKExtensionStrings` folder they should add one for each supported language, i.e. `en-us` for American English and `de-de` for German, so for the above list of languages the directory structure would be:
+
+    <br>
+
+    ```js
+    GDKExtensionStrings\en-us
+    GDKExtensionStrings\en-gb
+    GDKExtensionStrings\de-de
+    ```
+
+    <br>
+
+    3. Inside the base `GDKExtensionStrings` folder they should add an XML file named `resources.resw` which will contains the fallback language info and should look like the following (where the values should be replaced with the required defaults):
+
+    ```xml
+    <?xml version="1.0" encoding="utf-8"?>
+    <root>
+        <data name="ApplicationDescription">
+            <value>Default App Description Here</value>
+        </data>
+        <data name="ApplicationDisplayName">
+            <value>Default Display Name Here</value>
+        </data>
+    </root>
+    ```
+
+    4. Inside each of the language-specific folders they should add another `resources.resw` file with the appropriate values for that language.
