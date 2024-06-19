@@ -87,7 +87,7 @@
 
 ---
 
-## Localization Guide
+## Shell Localization Guide
 
   This feature allows you to define the title's Shell presence. For example, Images and Names. Used during registration to surface the title in the Shell. In order to use this the user needs to make some modifications to both their `MicrosoftGame.Config` file and their project:
 
