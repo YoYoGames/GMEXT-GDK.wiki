@@ -8,7 +8,9 @@ Xbox Live services can either be **Event-Based** or **Title-Managed** and **this
 
 ## Event-Based Functions
 
-[[Warning: IMPORTANT Using the Event-Based system requires some additional configuration detailed under the [Manifest File](gdk_extension_guides#manifest-file) guide.
+> [!WARNING]
+>
+>  IMPORTANT Using the Event-Based system requires some additional configuration detailed under the [Manifest File](gdk_extension_guides#manifest-file) guide.
 The following functions are provided for event-based stats/leaderboards/achievements (Microsoft recommends using these for **stats** and **leaderboards** but not **achievements**):
 
 * [xboxone_stats_setup](xbox_live#xboxone_stats_setup)
