@@ -32,11 +32,11 @@ This function is used to load data from a file that you previously saved using t
 The `offset` defines the starting position within the buffer for loading (in bytes), and the `size` is the size of the buffer area to be loaded from that offset onwards (also in bytes). You can supply a value of -1 for the `size` argument and the entire buffer will be loaded.
 Note that the function will load from a "default" folder, which does not need to be included as part of the file path you provide. This folder will be created if it doesn't exist when you save a file using [gdk_save_buffer](storage#gdk_save_buffer).
 
-> Important
+> [!CAUTION]
 >
 >  Before using this function it's required to set the workspace for storage operations using the function [xboxone_set_savedata_user](storage#xboxone_set_savedata_user).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Save/Load Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Save Load Async Event](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm).
 
 <br>
 
@@ -69,7 +69,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Triggers:**
 
-> [Save/Load Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm)
+> [Save Load Async Event](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm)
 
 |Key|Type|Description|
 |----|----|----|
@@ -86,7 +86,7 @@ This function operates asynchronously, which means that it does not immediately 
 ```gml
 requestId = gdk_load_buffer(buff, "player_save.sav", 0, 16384);
 ```
-In the code above we load a file into a buffer (`buff`). The function call will then return a request ID (`requestId`) that can be used inside an [Save/Load Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm) event.
+In the code above we load a file into a buffer (`buff`). The function call will then return a request ID (`requestId`) that can be used inside an [Save Load Async Event](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm) event.
 ```gml
 if (async_load[? "id"] == requestId)
   {
@@ -116,7 +116,7 @@ With this function you can save a buffer (or a part of it) to a file, ready to b
 
 [[Important: Before using this function it's required to set the workspace for storage operations using the function [xboxone_set_savedata_user](storage#xboxone_set_savedata_user).
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Save/Load Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Save Load Async Event](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm).
 
 <br>
 
@@ -149,7 +149,7 @@ real (-1 if there was an error, otherwise the task request ID)
 
 **Triggers:**
 
-> [Save/Load Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm)
+> [Save Load Async Event](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm)
 
 |Key|Type|Description|
 |----|----|----|
@@ -164,7 +164,7 @@ real (-1 if there was an error, otherwise the task request ID)
 ```gml
 requestId = gdk_save_buffer(buff, "player_save.sav", 0, 16384);
 ```
-In the code above we save a buffer (`buff`) into a file. The function call will then return a request ID (`requestId`) that can be used inside an [Save/Load Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm) event.
+In the code above we save a buffer (`buff`) into a file. The function call will then return a request ID (`requestId`) that can be used inside an [Save Load Async Event](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm) event.
 ```gml
 if (async_load[? "id"] == requestId)
 {
@@ -240,7 +240,7 @@ In the code above we save multiple buffers into different files using a buffer g
 
 This function finishes the definition of a buffer save group. You must have previously called the function [gdk_save_group_begin](storage#gdk_save_group_begin) to initiate the group, then call the function [gdk_save_buffer](storage#gdk_save_buffer) for each file that you wish to save out. Finally you call this function, which will start the saving of the files.
 
-This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Save/Load Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm).
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Save Load Async Event](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm).
 
 <br>
 
@@ -266,7 +266,7 @@ This function operates asynchronously, which means that it does not immediately 
 
 **Triggers:**
 
-> [Save/Load Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm)
+> [Save Load Async Event](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm)
 
 |Key|Type|Description|
 |----|----|----|
@@ -286,7 +286,7 @@ gdk_save_buffer(buff3, "player_save3.sav", 0, 16384);
 gdk_save_buffer(buff4, "player_save4.sav", 0, 16384);
 requestId = gdk_save_group_end();
 ```
-In the code above we save multiple buffers into different files using a buffer group for them. All the files will be saved inside the same `"SaveGame"` folder. Afterwards we end the group with a `gdk_save_group_end()` call, which will then return a request ID (`requestId`) that can be used inside an [Save/Load Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm).
+In the code above we save multiple buffers into different files using a buffer group for them. All the files will be saved inside the same `"SaveGame"` folder. Afterwards we end the group with a `gdk_save_group_end()` call, which will then return a request ID (`requestId`) that can be used inside an [Save Load Async Event](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm).
 
 ```gml
 if (async_load[? "id"] == requestId)
