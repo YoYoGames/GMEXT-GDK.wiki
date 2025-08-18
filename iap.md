@@ -749,7 +749,7 @@ if (async_load[? "type"] == "ms_iap_QueryAssociatedProducts_result")
     }
 }
 ```
-The code above matches the response against the correct event **type** and **id** , printing to the debug console the result of the query; an array of [Product Details](#Product-Details) structs.
+The code above matches the response against the correct event **type** and **id** , printing to the debug console the result of the query; an array of [Product Details](#productdetails) structs.
 
 <br>
 
@@ -1909,7 +1909,7 @@ This struct is referenced by the following functions:
 |language|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The International Organization of Standards (ISO) identifier representing the language the title and description strings are<br> ([more details](https://msdn.microsoft.com/library/ms693062(v=vs.85).aspx))|
 |inAppOfferToken|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|Game defined offer token that you can use to map items internally. For example: " *com.company.product.itemname* ".|
 |linkUri|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The URI to the product.|
-|productKind|[ProductKind](iap#productkind)|Indicates the type of store product. For more information read the [Product Kinds](#Product-Kinds) section.|
+|productKind|[ProductKind](iap#productkind)|Indicates the type of store product. For more information read the [Product Kinds](#productkind) section.|
 |price|[Price](iap#price)|The price information for the store product (read **Price** below)|
 |hasDigitalDownload|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Indicates whether the store product has a digital download.|
 |isInUserCollection|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Indicates if the product is in the user collection.|
