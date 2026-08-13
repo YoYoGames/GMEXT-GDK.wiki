@@ -85,10 +85,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -100,6 +96,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -135,7 +133,6 @@ The code above matches the response against the correct event **type** and **id*
 
 <br>
 
-<br>
 
 ---
 
@@ -162,10 +159,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -177,6 +170,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -212,7 +207,6 @@ The code above matches the response against the correct event **type** and **id*
 
 <br>
 
-<br>
 
 ---
 
@@ -239,10 +233,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -254,6 +244,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -291,7 +283,6 @@ The code above matches the response against the correct event **type** and **asy
 
 <br>
 
-<br>
 
 ---
 
@@ -320,10 +311,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -335,6 +322,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -372,7 +361,6 @@ The code above matches the response against the correct event **type** and **asy
 
 <br>
 
-<br>
 
 ---
 
@@ -401,10 +389,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -416,6 +400,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -453,7 +439,6 @@ The code above matches the response against the correct event **type** and **id*
 
 <br>
 
-<br>
 
 ---
 
@@ -480,10 +465,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -495,6 +476,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -527,7 +510,6 @@ The code above matches the response against the correct event **type** and **id*
 
 <br>
 
-<br>
 
 ---
 
@@ -553,10 +535,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -568,6 +546,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -600,7 +580,6 @@ The code above matches the response against the correct event **type** and **id*
 
 <br>
 
-<br>
 
 ---
 
@@ -627,10 +606,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -642,6 +617,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -676,7 +653,6 @@ The code above matches the response against the correct event **type** and **id*
 
 <br>
 
-<br>
 
 ---
 
@@ -703,10 +679,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -718,6 +690,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -753,7 +727,6 @@ The code above matches the response against the correct event **type** and **id*
 
 <br>
 
-<br>
 
 ---
 
@@ -780,10 +753,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -795,6 +764,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -832,7 +803,6 @@ The code above matches the response against the correct event **type** and **id*
 
 <br>
 
-<br>
 
 ---
 
@@ -859,10 +829,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -874,6 +840,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -909,7 +877,6 @@ The code above matches the response against the correct event **type** and **id*
 
 <br>
 
-<br>
 
 ---
 
@@ -935,10 +902,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -950,6 +913,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -991,7 +956,6 @@ The code above matches the response against the correct event **type** and **id*
 
 <br>
 
-<br>
 
 ---
 
@@ -1017,10 +981,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1032,6 +992,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -1066,7 +1028,6 @@ The code above matches the response against the correct event **type** and **id*
 
 <br>
 
-<br>
 
 ---
 
@@ -1094,10 +1055,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1109,6 +1066,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -1145,7 +1104,6 @@ The code above matches the response against the correct event **type** and **id*
 
 <br>
 
-<br>
 
 ---
 
@@ -1174,10 +1132,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1189,6 +1143,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -1225,7 +1181,6 @@ The code above matches the response against the correct event **type** and **id*
 
 <br>
 
-<br>
 
 ---
 
@@ -1246,10 +1201,6 @@ This function will release a package license assigned to this console and it is 
 |Argument|Type|Description|
 |----|----|----|
 |store_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The store ID of the product.|
-
-<br>
-
- <br>
 
 <br>
 
@@ -1277,7 +1228,6 @@ In the code above first we get the product ID (`_storeId`) conveniently stored i
 
 <br>
 
-<br>
 
 ---
 
@@ -1298,10 +1248,6 @@ This function will release a package license assigned to this console and it is 
 |Argument|Type|Description|
 |----|----|----|
 |package_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The store ID of the product.|
-
-<br>
-
- <br>
 
 <br>
 
@@ -1329,7 +1275,6 @@ In the code above we first get the package ID (`_packageId`) conveniently stored
 
 <br>
 
-<br>
 
 ---
 
@@ -1358,10 +1303,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1373,6 +1314,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -1412,7 +1355,6 @@ The code above matches the response against the correct event **type** and **asy
 
 <br>
 
-<br>
 
 ---
 
@@ -1438,10 +1380,6 @@ This function will open up the Microsoft Store App and show the set of available
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -1461,7 +1399,6 @@ In the code above we first get the user ID (`_userId`) of the activating user, w
 
 <br>
 
-<br>
 
 ---
 
@@ -1486,10 +1423,6 @@ This function will open up the Store app directly to the **Product Details Page*
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -1508,7 +1441,6 @@ In the code above we first get the user ID (`_userId`) of the activating user, w
 
 <br>
 
-<br>
 
 ---
 
@@ -1535,10 +1467,6 @@ This function begins the purchase UI overlay for the specified product.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -1557,7 +1485,6 @@ In the code above we first get the user ID (`_userId`) of the activating user, w
 
 <br>
 
-<br>
 
 ---
 
@@ -1585,10 +1512,6 @@ Displays a system dialog to pop up to allow the user to provide a review for the
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -1606,7 +1529,6 @@ In the code above we first get the user ID (`_userId`) of the activating user an
 
 <br>
 
-<br>
 
 ---
 
@@ -1633,10 +1555,6 @@ This function triggers a token redemption for a given user and specified token.
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -1655,7 +1573,6 @@ In the code above we first get the user ID (`_userId`) of the activating user an
 
 <br>
 
-<br>
 
 ---
 
@@ -1681,10 +1598,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1696,6 +1609,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [In-App Purchase Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/IAP.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -1728,7 +1643,6 @@ The code above matches the response against the correct event **type** and **id*
 
 <br>
 
-<br>
 
 ---
 
@@ -1755,6 +1669,7 @@ These constants are referenced by the following structs:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -1775,6 +1690,7 @@ These constants are referenced by the following functions:
 |`e_ms_iap_PackageEnumerationScope_ThisAndRelated`|Scope includes apps or content associated with the calling process and also includes apps or content that are associated with any package the calling process has added to its RelatedProducts section of its game config file.|
 
 <br>
+
 
 ---
 
@@ -1815,6 +1731,7 @@ These constants are referenced by the following structs:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -1846,6 +1763,7 @@ This struct is referenced by the following functions:
 |inAppOfferToken|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The title-defined offer token that you can use to map items internally. For example: *"com.company.product.itemname"*.|
 
 <br>
+
 
 ---
 
@@ -1883,6 +1801,7 @@ This struct is referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -1918,6 +1837,7 @@ This struct is referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
@@ -1947,3 +1867,6 @@ This struct is referenced by the following structs:
 /**
 
 <br>
+
+
+---

@@ -91,10 +91,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -106,6 +102,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [System Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/System.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -139,7 +137,6 @@ The code above matches the response against the correct **event_type** and **req
 
 <br>
 
-<br>
 
 ---
 
@@ -177,10 +174,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -192,6 +185,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [System Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/System.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -230,7 +225,6 @@ The code above matches the response against the correct **event_type** and **req
 
 <br>
 
-<br>
 
 ---
 
@@ -258,10 +252,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -271,6 +261,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [System Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/System.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -290,7 +282,6 @@ In the code above we are getting the ID of the user that launched the game (usin
 
 <br>
 
-<br>
 
 ---
 
@@ -304,7 +295,7 @@ The function will return 0 if the event was sent (and should be received/process
 
 > [!NOTE]
 >
->  The first two parameters for an event usually default to the `user_id` (obtained from the ${function.xboxone_get_user function) and the game's `scid` (obtained from the Microsoft Partner Center).
+>  The first two parameters for an event usually default to the `user_id` (obtained from the [xboxone_get_user](base#xboxone_get_user) function) and the game's `scid` (obtained from the Microsoft Partner Center).
 
 <br>
 
@@ -318,10 +309,6 @@ The function will return 0 if the event was sent (and should be received/process
 |----|----|----|
 |event_name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The name of the event to be triggered|
 |params|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|One or more arguments specifying the parameters to be passed to the event as individual arguments|
-
-<br>
-
- <br>
 
 <br>
 
@@ -343,7 +330,6 @@ In the code above we are firing the `"PlayerSessionStart"` event and passing som
 
 <br>
 
-<br>
 
 ---
 
@@ -376,10 +362,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -391,6 +373,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -429,7 +413,6 @@ The code above matches the response against the correct **id** and stores the in
 
 <br>
 
-<br>
 
 ---
 
@@ -465,10 +448,6 @@ When using this function you need to supply the `user_id` for the user, and then
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -485,7 +464,6 @@ In the code above we are getting the active user (using the function [xboxone_ge
 
 <br>
 
-<br>
 
 ---
 
@@ -515,10 +493,6 @@ This function is used to get the gamer tag for the given user. This tag is displ
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -539,10 +513,8 @@ In the code above we are getting the active user (using the function [xboxone_ge
 **Versioning:**
 
 * `3.0.1` - Function deprecated
-
 <br>
 
-<br>
 
 ---
 
@@ -570,10 +542,6 @@ This function returns the [modern gamertag](https://learn.microsoft.com/en-us/ga
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -593,10 +561,8 @@ show_debug_message(_tag);
 **Versioning:**
 
 * `3.0.1` - Function added
-
 <br>
 
-<br>
 
 ---
 
@@ -624,10 +590,6 @@ This function returns the modern gamertag suffix of a locally signed in user or 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -647,10 +609,8 @@ show_debug_message(_tag);
 **Versioning:**
 
 * `3.0.1` - Function added
-
 <br>
 
-<br>
 
 ---
 
@@ -678,10 +638,6 @@ This function returns the modern gamertag (excluding suffix) of a locally signed
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -701,10 +657,8 @@ show_debug_message(_tag);
 **Versioning:**
 
 * `3.0.1` - Function added
-
 <br>
 
-<br>
 
 ---
 
@@ -730,10 +684,6 @@ This function needs to be called before you can use any of the other Xbox stat f
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -750,7 +700,6 @@ In the code above first we retrieve the user ID of the user with index 0 (using 
 
 <br>
 
-<br>
 
 ---
 
@@ -776,10 +725,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -791,6 +736,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -827,7 +774,6 @@ The code above matches the response against the correct **event**, providing a f
 
 <br>
 
-<br>
 
 ---
 
@@ -852,10 +798,6 @@ This function can be used to delete a stat from the stat manager for the given u
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -877,7 +819,6 @@ In the code above we are looping though all the available users (using the funct
 
 <br>
 
-<br>
 
 ---
 
@@ -908,10 +849,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -923,6 +860,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -958,7 +897,6 @@ The code above matches the response against the correct **event**, providing a f
 
 <br>
 
-<br>
 
 ---
 
@@ -995,10 +933,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -1008,6 +942,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -1052,7 +988,6 @@ The code above matches the response against the correct **id** and **event** and
 
 <br>
 
-<br>
 
 ---
 
@@ -1094,10 +1029,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -1107,6 +1038,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -1151,7 +1084,6 @@ The code above matches the response against the correct **id** and **event** and
 
 <br>
 
-<br>
 
 ---
 
@@ -1180,10 +1112,6 @@ This function can be used to retrieve a single stat value from the stat manager 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm) or [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -1208,7 +1136,6 @@ In the code above we are checking if the given user complete percentage (`"Perce
 
 <br>
 
-<br>
 
 ---
 
@@ -1236,10 +1163,6 @@ This function can be used to retrieve all the defined stats from the stat manage
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
@@ -1261,7 +1184,6 @@ In the code above we are getting an array of stat names (`_stats`) for a given u
 
 <br>
 
-<br>
 
 ---
 
@@ -1301,10 +1223,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1316,6 +1234,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Social Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Social.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -1350,7 +1270,6 @@ The code above matches the response against the correct **event**, providing a f
 
 <br>
 
-<br>
 
 ---
 
@@ -1384,10 +1303,6 @@ This function can be used to set the value of a stat for the given user ID. You 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1406,7 +1321,6 @@ In the code above we are setting the stat `"Highscore"` of the selected user (`u
 
 <br>
 
-<br>
 
 ---
 
@@ -1440,10 +1354,6 @@ This function can be used to set the value of a stat for the given user ID. You 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1462,7 +1372,6 @@ In the code above we are setting the stat `"BestTime"` of the selected user (`us
 
 <br>
 
-<br>
 
 ---
 
@@ -1496,10 +1405,6 @@ This function can be used to set the value of a stat for the given user ID. You 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -1517,13 +1422,14 @@ In the code above we are setting the stat `"Team"` of the selected user (`user_i
 
 <br>
 
-<br>
 
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # xboxlive_achievement_filter
+
+
 
 These constants are referenced by the following functions:
 
@@ -1541,11 +1447,14 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # xboxlive_achievement_message_type
+
+
 
 These constants are referenced by the following functions:
 
@@ -1577,11 +1486,14 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # xboxone_privilege
+
+
 
 These constants are referenced by the following functions:
 
@@ -1603,11 +1515,14 @@ These constants are referenced by the following functions:
 
 <br>
 
+
 ---
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
 # xboxone_privilege_result
+
+
 
 These constants are referenced by the following functions:
 
@@ -1625,3 +1540,6 @@ These constants are referenced by the following functions:
 |`xboxone_privilege_result_unknown`|Unknown result|
 
 <br>
+
+
+---

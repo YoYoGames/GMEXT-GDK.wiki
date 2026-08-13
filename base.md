@@ -38,10 +38,6 @@ With this function you can retrieve the user ID pointer for the user that launch
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Pointer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -59,7 +55,6 @@ In the code above we get the ID of the user responsible for launching the game a
 
 <br>
 
-<br>
 
 ---
 
@@ -92,10 +87,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -105,6 +96,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [System Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/System.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -162,7 +155,6 @@ else {
 
 <br>
 
-<br>
 
 ---
 
@@ -186,10 +178,6 @@ With this function you can retrieve the user ID pointer for the indexed user. If
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Pointer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -210,7 +198,6 @@ In the code above we loop through all the users currently signed in (using the [
 
 <br>
 
-<br>
 
 ---
 
@@ -227,10 +214,6 @@ With this function you can find the total number of users currently signed in to
 > ```gml
 > xboxone_get_user_count()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -254,7 +237,6 @@ In the code above we loop through all the users currently signed in to the syste
 
 <br>
 
-<br>
 
 ---
 
@@ -285,10 +267,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -298,6 +276,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Dialog Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Dialog.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -327,4 +307,5 @@ The code above matches the response against the correct event **id**, providing 
 
 <br>
 
-<br>
+
+---

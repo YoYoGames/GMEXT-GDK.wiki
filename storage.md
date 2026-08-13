@@ -20,6 +20,7 @@ The following functions are provided for working with user data storage:
 
 The Xbox runner will always insert saves inside a "root" folder at the top level, so if you need to find those saves with the GDK runner, you need to prepend save locations with "root/", e.g. if you saved "saves/save1.sav" on Xbox, you will find that file at "root/saves/save1.sav" on GDK Windows.
 
+
 <br>
 
 ---
@@ -55,10 +56,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -70,6 +67,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Save/Load Async Event](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -104,7 +103,6 @@ The code above matches the response against the correct request **id**, providin
 
 <br>
 
-<br>
 
 ---
 
@@ -135,10 +133,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Any](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -150,6 +144,8 @@ real (-1 if there was an error, otherwise the task request ID)
 **Triggers:**
 
 > [Save/Load Async Event](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -182,7 +178,6 @@ The code above matches the response against the correct request **id**, providin
 
 <br>
 
-<br>
 
 ---
 
@@ -206,10 +201,6 @@ This function is called when you want to begin the saving of multiple buffers to
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -230,7 +221,6 @@ In the code above we save multiple buffers into different files using a buffer g
 
 <br>
 
-<br>
 
 ---
 
@@ -252,10 +242,6 @@ This function operates asynchronously, which means that it does not immediately 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
@@ -267,6 +253,8 @@ This function operates asynchronously, which means that it does not immediately 
 **Triggers:**
 
 > [Save/Load Async Event](https://manual.gamemaker.io/lts/en/The_Asset_Editors/Object_Properties/Async_Events/Save_Load.htm)
+
+
 
 |Key|Type|Description|
 |----|----|----|
@@ -305,7 +293,6 @@ The code above matches the response against the correct request **id** , providi
 
 <br>
 
-<br>
 
 ---
 
@@ -322,10 +309,6 @@ This function returns the user ID pointer (or the constant `pointer_null`) curre
 > ```gml
 > xboxone_get_savedata_user()
 > ```
-
-<br>
-
- <br>
 
 <br>
 
@@ -349,7 +332,6 @@ In the code above we check to see if the current savedata user is set to the use
 
 <br>
 
-<br>
 
 ---
 
@@ -373,10 +355,6 @@ This function sets all future file operations operating in the save game area (i
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -395,7 +373,6 @@ In the code above we check to see if the current savedata user is set to the use
 
 <br>
 
-<br>
 
 ---
 
@@ -421,14 +398,11 @@ This is **only** intended to be used for projects that are updating an already-r
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
 
 <br>
 
-<br>
+
+---

@@ -2,9 +2,12 @@
 
 # **Home**
 
+
+
 ## GDK Extension
 
 Welcome to the GDK Extension manual! Here you can find the full API documentation and guides necessary to get you started with creating Microsoft Store games on Windows (64-bit only).
+
 
 ## Guides
 
@@ -54,10 +57,6 @@ This function must be called before any other GDK extension function. It is reco
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -73,7 +72,6 @@ The code above initialises the GDK Extension with the provided **SCID** string. 
 
 <br>
 
-<br>
 
 ---
 
@@ -93,10 +91,6 @@ This should be called each frame while GDK extension is active, recommend using 
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -112,7 +106,6 @@ In the code above we are ticking the update logic of the GDK extension, faling t
 
 <br>
 
-<br>
 
 ---
 
@@ -132,10 +125,6 @@ This should be called on close down and no GDK extension functions should be cal
 
 <br>
 
- <br>
-
-<br>
-
 **Returns:**
 
 > N/A
@@ -151,4 +140,5 @@ In the code above will terminate the GDK extension and no GDK extension function
 
 <br>
 
-<br>
+
+---
