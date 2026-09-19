@@ -57,6 +57,7 @@ The following **structs** (structures) are used as return members of API functio
 * [PackageDetails](iap#packagedetails)
 * [ProductDetails](iap#productdetails)
 * [Price](iap#price)
+* [Image](iap#image)
 
 <br>
 
@@ -1833,7 +1834,7 @@ This struct is referenced by the following functions:
 |hasDigitalDownload|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Indicates whether the store product has a digital download.|
 |isInUserCollection|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Indicates if the product is in the user collection.|
 |keywords|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|]|Keywords associated with the store product.|
-|images|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm)|Array of images associated with the product (read **Image** below)|
+|images|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [Image](iap#image)|Array of images associated with the product (read **Image** below)|
 
 <br>
 
@@ -1865,6 +1866,40 @@ This struct is referenced by the following structs:
 |saleEndData|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The end date for the sale.|
 
 /**
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# Image
+
+Image details inside the product struct use their own array of **structs** with data, following the schema below:
+
+The entity described above is a **struct** meaning its properties can be accessed using the **dot** operator much like when accessing instance variables, for example:
+```gml
+var _productDetails = global.productDetails[0];
+
+show_debug_message(_productDetails.description);
+show_debug_message(_productDetails.price.basePrice);
+```
+The code above will grab a product detail struct from a global variable (where they were previously store for this sample) and we are accessing the **description** text and **basePrice** (inside the price struct) **** properties of that struct.
+
+This struct is referenced by the following structs:
+
+* [ProductDetails](iap#productdetails)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|uri|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The URI to the image.|
+|height|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The height of the image.|
+|width|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The width of the image.|
+|caption|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The caption for the image.|
+|imagePurposeTag|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A string containing a tag indicating the purpose of the image.|
 
 <br>
 

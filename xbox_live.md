@@ -32,6 +32,7 @@ The following functions are provided for title-managed stats/leaderboards/achiev
 * [xboxone_stats_get_social_leaderboard](xbox_live#xboxone_stats_get_social_leaderboard)
 * [xboxone_achievements_set_progress](xbox_live#xboxone_achievements_set_progress)
 * [xboxone_get_achievement](xbox_live#xboxone_get_achievement)
+* [xboxone_get_achievements](xbox_live#xboxone_get_achievements)
 
 ## General Functions
 
@@ -42,6 +43,7 @@ The following functions can be used regardless of whether Event-Based or Title-M
 * [xboxone_unique_modern_gamertag_for_user](xbox_live#xboxone_unique_modern_gamertag_for_user)
 * [xboxone_modern_gamertag_suffix_for_user](xbox_live#xboxone_modern_gamertag_suffix_for_user)
 * [xboxone_modern_gamertag_for_user](xbox_live#xboxone_modern_gamertag_for_user)
+* [xboxone_sprite_add_from_gamerpicture](xbox_live#xboxone_sprite_add_from_gamerpicture)
 
 ## Constants
 
@@ -51,6 +53,23 @@ This module includes a set of predefined constants that can be utilized for vari
 * [xboxlive_achievement_message_type](xbox_live#xboxlive_achievement_message_type)
 * [xboxone_privilege](xbox_live#xboxone_privilege)
 * [xboxone_privilege_result](xbox_live#xboxone_privilege_result)
+* [XboxAchievementMediaAssetType](xbox_live#xboxachievementmediaassettype)
+* [XboxAchievementRewardType](xbox_live#xboxachievementrewardtype)
+* [XboxAchievementProgressState](xbox_live#xboxachievementprogressstate)
+* [XboxAchievementType](xbox_live#xboxachievementtype)
+* [XboxAchievementParticipationType](xbox_live#xboxachievementparticipationtype)
+
+## Structs
+
+The following structs describe the achievements returned by [xboxone_get_achievements](xbox_live#xboxone_get_achievements):
+
+* [XboxAchievementTimeWindow](xbox_live#xboxachievementtimewindow)
+* [XboxAchievementTitleAssociation](xbox_live#xboxachievementtitleassociation)
+* [XboxAchievementRequirement](xbox_live#xboxachievementrequirement)
+* [XboxAchievementProgression](xbox_live#xboxachievementprogression)
+* [XboxAchievementMediaAsset](xbox_live#xboxachievementmediaasset)
+* [XboxAchievementReward](xbox_live#xboxachievementreward)
+* [XboxAchievementInformation](xbox_live#xboxachievementinformation)
 
 <br>
 
@@ -222,6 +241,102 @@ if (async_load[? "event_type"] == "achievement info")
 }
 ```
 The code above matches the response against the correct **event_type** and **requestID**, and prints a debug message if the request was successful.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# xboxone_get_achievements
+
+Tries to obtain the state of many Xbox achievements of the specified criteria in one call, if that is possible. Triggers an Async - Social event.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [System Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/System.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> xboxone_get_achievements(user_id, title_id=undefined, ach_type=undefined, unlocked_only=undefined, order_by=undefined, skip_items=undefined, max_items=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|user_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|User ID of the user to obtain the achievements of|
+|title_id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Title ID of the game to obtain the achievements from, defaults to the current Title ID if possible|
+|ach_type|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Which achievement types to retrieve, defaults to All|
+|unlocked_only|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether to obtain only unlocked achievements, defaults to false|
+|order_by|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Achievement sort type, defaults to DefaultOrder|
+|skip_items|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|How many achievements to skip, defaults to 0, so none|
+|max_items|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|How many achievements to obtain in one call, defaults to 0, so as much as possible|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+This will be: `0` if the progress update was successful; `xboxone_achievement_already_unlocked` if the achievement was unlocked in a previous request; or a negative number with the error code if the request failed.
+
+The function may return one of the following errors:
+
+|Error|Description|
+|----|----|
+|-1|Invalid `user_id` was specified.|
+|-2|Xbox Live context could not be retrieved.|
+
+> [!WARNING]
+>
+>  IMPORTANT Note that the achievement system will refuse updates that are lower than the current progress value.
+
+<br>
+
+**Triggers:**
+
+> [System Async Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/System.htm)
+
+
+
+|Key|Type|Description|
+|----|----|----|
+|event_type|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The string "achievements info"|
+|userID|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user ID pointer.|
+|error|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|This will be: `0` if the progress update was successful; `xboxone_achievement_already_unlocked` if the achievement was unlocked in a previous request; or a negative number with the error code if the request failed.|
+|succeeded|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|whether the last HRESULT value indicated a failure or not|
+|requestID|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the request that fired this callback.|
+|achievements|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [XboxAchievementInformation](xbox_live#xboxachievementinformation)|an array of achievement information structs|
+
+<br>
+
+**Example:**
+
+```gml
+/// @desc Create
+user_id = xboxone_get_activating_user(); // Don't actually use this in a real game!
+req_id = xboxone_get_achievements(user_id);
+/// @desc Async - System
+if (async_load[? "event_type"] == "achievements info") {
+	var al_req_id = async_load[? "requestID"];
+	var al_user_id = async_load[? "userID"];
+	if (al_req_id == req_id && al_user_id == user_id) {
+		if (async_load[? "succeeded"]) {
+			var al_achievements = async_load[? "achievements"];
+			var al_achnum = array_length(al_achievements);
+			for (var i = 0; i < al_achnum; i++) {
+				var al_ach = al_achievements[i];
+				show_debug_message("Name: " + al_ach.name + ", desc: " + al_ach.lockedDescription);
+			}
+		} else {
+			// can't load achievements, tell the player
+		}
+		req_id = -1;
+	}
+}
+```
+The code above requests all achievements of the current user for the current title, then prints their names and locked descriptions.
 
 <br>
 
@@ -1427,6 +1542,150 @@ In the code above we are setting the stat `"Team"` of the selected user (`user_i
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# xboxone_sprite_add_from_gamerpicture
+
+With this function you can get the gamer picture for a given user.
+
+This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Image Loaded Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Image_Loaded.htm).
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> xboxone_sprite_add_from_gamerpicture(user_id, image_size, x_orig, y_orig)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|user_id|[Pointer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The user ID to get the gamer picture for.|
+|image_size|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Size of the sprite to be returned, pass 1 for 64x64, 2 for 208x208 and 3 for 424x424. Any other value defaults to 1.|
+|x_orig|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Indicate the x position of the origin in the sprite.|
+|y_orig|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Indicate the y position of the origin in the sprite.|
+
+<br>
+
+**Returns:**
+
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
+
+(The sprite id, only valid after the async event)
+
+<br>
+
+**Triggers:**
+
+> [Image Loaded Event](https://manual.gamemaker.io/monthly/en/The_Asset_Editors/Object_Properties/Async_Events/Image_Loaded.htm)
+
+
+
+|Key|Type|Description|
+|----|----|----|
+|filename|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The complete path to the file you requested.|
+|id|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The ID of the resource that you have loaded. This will be the same as the variable that you have assigned the resource to.|
+|status|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Returns a value of less than 0 for an error.|
+
+<br>
+
+**Example:**
+
+```gml
+current_user_sprite = xboxone_sprite_add_from_gamerpicture(user_id, 2, 0, 0);
+```
+In the code above we request the gamer picture to be loaded as a sprite with an origin of 0, 0 and a size of 208x208.
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# XboxAchievementMediaAssetType
+
+Enumeration values that indicate the media asset type associated with the achievement.
+
+These constants are referenced by the following structs:
+
+* [XboxAchievementMediaAsset](xbox_live#xboxachievementmediaasset)
+
+<br>
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# XboxAchievementRewardType
+
+Enumeration values that indicate the reward type for an achievement.
+
+These constants are referenced by the following structs:
+
+* [XboxAchievementReward](xbox_live#xboxachievementreward)
+
+<br>
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# XboxAchievementProgressState
+
+Enumeration values that indicate the state of a player's progress towards unlocking an achievement.
+
+These constants are referenced by the following structs:
+
+* [XboxAchievementInformation](xbox_live#xboxachievementinformation)
+
+<br>
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# XboxAchievementType
+
+Enumeration values that indicate the achievement type.
+
+These constants are referenced by the following structs:
+
+* [XboxAchievementInformation](xbox_live#xboxachievementinformation)
+
+<br>
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# XboxAchievementParticipationType
+
+Enumeration values that indicate the participation type for an achievement.
+
+These constants are referenced by the following structs:
+
+* [XboxAchievementInformation](xbox_live#xboxachievementinformation)
+
+<br>
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # xboxlive_achievement_filter
 
 
@@ -1538,6 +1797,184 @@ These constants are referenced by the following functions:
 |`xboxone_privilege_result_purchase_required`|The user must purchase something additional, usually a subscription, for access|
 |`xboxone_privilege_result_restricted`|The user is restricted from access, usually through parental controls|
 |`xboxone_privilege_result_unknown`|Unknown result|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# XboxAchievementTimeWindow
+
+Represents an interval of time during which an achievement can be unlocked.
+
+This struct is referenced by the following structs:
+
+* [XboxAchievementInformation](xbox_live#xboxachievementinformation)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|startDate|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The start date and time of the achievement time window. (date-time value or 0)|
+|endDate|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The end date and time of the achievement time window. (date-time value or 0)|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# XboxAchievementTitleAssociation
+
+Represents the association between a title and achievements.
+
+This struct is referenced by the following structs:
+
+* [XboxAchievementInformation](xbox_live#xboxachievementinformation)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The UTF-8 encoded localized name of the title.|
+|titleId|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The title ID.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# XboxAchievementRequirement
+
+Represents requirements for unlocking the achievement.
+
+This struct is referenced by the following structs:
+
+* [XboxAchievementProgression](xbox_live#xboxachievementprogression)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The UTF-8 encoded achievement requirement ID.|
+|currentProgressValue|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A UTF-8 encoded value that indicates the current progress of the player towards meeting the requirement.|
+|targetProgressValue|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The UTF-8 encoded target progress value that the player must reach in order to meet the requirement.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# XboxAchievementProgression
+
+Represents progress details about the achievement, including requirements.
+
+This struct is referenced by the following structs:
+
+* [XboxAchievementInformation](xbox_live#xboxachievementinformation)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|requirements|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [XboxAchievementRequirement](xbox_live#xboxachievementrequirement)|The actions and conditions that are required to unlock the achievement.|
+|timeUnlocked|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The timestamp when the achievement was first unlocked. (date-time value or 0)|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# XboxAchievementMediaAsset
+
+Represents a media asset for an achievement.
+
+This struct is referenced by the following structs:
+
+* [XboxAchievementReward](xbox_live#xboxachievementreward)
+* [XboxAchievementInformation](xbox_live#xboxachievementinformation)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The UTF-8 encoded name of the media asset, such as "tile01".|
+|mediaAssetType|[XboxAchievementMediaAssetType](xbox_live#xboxachievementmediaassettype)|The type of media asset.|
+|url|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The UTF-8 encoded URL of the media asset.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# XboxAchievementReward
+
+Represents a reward that is associated with the achievement.
+
+This struct is referenced by the following structs:
+
+* [XboxAchievementInformation](xbox_live#xboxachievementinformation)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The UTF-8 encoded localized reward name.|
+|description|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The UTF-8 encoded description of the reward.|
+|value|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The UTF-8 encoded title-defined reward value (data type and content varies by reward type).|
+|rewardType|[XboxAchievementRewardType](xbox_live#xboxachievementrewardtype)|The reward type.|
+|valueType|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The UTF-8 encoded property type of the reward value string.|
+|mediaAsset|[XboxAchievementMediaAsset](xbox_live#xboxachievementmediaasset) or [Undefined](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The media asset associated with the reward. If the reward type is gamerscore, this will be undefined. If the reward type is in_app, this will be a media asset. If the reward type is art, this may be a media asset or undefined.|
+
+<br>
+
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# XboxAchievementInformation
+
+These structs are returned in an array by [xboxone_get_achievements](xbox_live#xboxone_get_achievements) inside the Async event.
+
+This struct is referenced by the following functions:
+
+* [xboxone_get_achievements](xbox_live#xboxone_get_achievements)
+
+<br>
+
+|Member|Type|Description|
+|----|----|----|
+|id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The UTF-8 encoded achievement ID.|
+|serviceConfigurationId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The Service Configuration ID (SCID) that is associated with the achievement.|
+|name|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The UTF-8 encoded localized achievement name.|
+|titleAssociations|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [XboxAchievementTitleAssociation](xbox_live#xboxachievementtitleassociation)|The game/app titles associated with the achievement.|
+|progressState|[XboxAchievementProgressState](xbox_live#xboxachievementprogressstate)|The state of a user's progress towards the earning of the achievement.|
+|progression|[XboxAchievementProgression](xbox_live#xboxachievementprogression)|The progression object containing progress details about the achievement, including requirements.|
+|mediaAssets|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [XboxAchievementMediaAsset](xbox_live#xboxachievementmediaasset)|The media assets associated with the achievement, such as image IDs.|
+|platformsAvailableOn|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The UTF-8 encoded collection of platforms that the achievement is available on.|
+|isSecret|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|Whether or not the achievement is secret.|
+|unlockedDescription|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The UTF-8 encoded description of the unlocked achievement.|
+|lockedDescription|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The UTF-8 encoded description of the locked achievement.|
+|productId|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The UTF-8 encoded product_id the achievement was released with. This is a globally unique identifier that may correspond to an application, downloadable content, etc.|
+|type|[XboxAchievementType](xbox_live#xboxachievementtype)|The type of achievement, such as a challenge achievement.|
+|participationType|[XboxAchievementParticipationType](xbox_live#xboxachievementparticipationtype)|The participation type for the achievement, such as group or individual.|
+|available|[XboxAchievementTimeWindow](xbox_live#xboxachievementtimewindow)|The time window during which the achievement is available. Applies to Challenges.|
+|rewards|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [XboxAchievementReward](xbox_live#xboxachievementreward)|The collection of rewards that the player earns when the achievement is unlocked.|
+|estimatedUnlockTime|[Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|The estimated time that the achievement takes to be earned.|
+|deepLink|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A UTF-8 encoded deep link for clients that enables the title to launch at a desired starting point for the achievement.|
+|isRevoked|[Boolean](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)|A value that indicates whether or not the achievement is revoked by enforcement.|
 
 <br>
 
